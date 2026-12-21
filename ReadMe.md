@@ -55,7 +55,13 @@ NcU nCU nCu NcU NCu
 ```
 make
 ```
-會產生 `NcuFuck.exe`。`NcuFuck.exe` 執行時會呼叫 `ncu_build.bat`，兩個檔案要放在**同一個資料夾**。
+會產生 `NcuFuck.exe` 和 `NcuLauncher.exe`。`NcuFuck.exe` 執行時會呼叫 `ncu_build.bat`，三個檔案要放在**同一個資料夾**。
+
+也可以只建置其中一個：
+```
+make compiler   只建 NcuFuck.exe
+make launcher   只建 NcuLauncher.exe
+```
 
 ## 使用方式
 
@@ -79,6 +85,20 @@ NcuFuck [選項] <檔案.ncu>
 echo hello| cat.exe
 ```
 （PowerShell 的 pipe 會在前面多送 3 個 byte 的 BOM，測輸入建議用 cmd。）
+
+### NcuLauncher：文字選單介面
+
+不想打指令的話，可以雙擊 `NcuLauncher.exe`（要跟 `NcuFuck.exe`、`ncu_build.bat` 放同一個資料夾），用選單操作：
+
+```
+1) 編譯 .ncu 成 .exe
+2) 編譯並執行
+3) 只產生 .asm          (-S)
+4) 只印 token            (--tokens)
+0) 離開
+```
+
+檔案路徑可以直接把檔案拖進視窗。Launcher 本身不編譯任何東西，只是用 `CreateProcess` 呼叫 `NcuFuck.exe`。
 
 ## 範例程式
 
@@ -159,7 +179,8 @@ Error (line 3, col 1): 'nCU' has no matching 'NCu'
 
 ```
 NcuFuck.asm      編譯器本體
-make.bat         建置 NcuFuck.exe
+NcuLauncher.asm  文字選單介面（呼叫 NcuFuck.exe，不需要打指令）
+make.bat         建置 NcuFuck.exe / NcuLauncher.exe
 ncu_build.bat    NcuFuck 呼叫的組譯腳本（ml + link）
 examples\        範例程式
 ```
